@@ -9,6 +9,18 @@ export default function ChatPage() {
     transport: new DefaultChatTransport({
       api: '/api/chat',
     }),
+    messages: [
+      {
+        id: 'welcome',
+        role: 'assistant',
+        parts: [
+          {
+            type: 'text',
+            text: "Hi there! 👋 Welcome to Luxe Beauty Salon & Spa! I'm Sofia, your personal beauty concierge. \n\nI'm here to help you with:\n✨ Booking appointments\n💇‍♀️ Service recommendations\n📅 Checking availability\n💰 Pricing information\n❓ Any questions about our salon\n\nWhat can I help you with today? Are you looking to book a service or do you have questions about what we offer?"
+          }
+        ]
+      }
+    ]
   });
   const [input, setInput] = useState('');
   const messagesEndRef = useRef<HTMLDivElement>(null);
@@ -24,27 +36,29 @@ export default function ChatPage() {
     <div className={styles.container}>
       <div className={styles.chatbox}>
         <div className={styles.messages}>
-          {messages.map((message) => (
-            <div key={message.id} className={`${styles.message} ${message.role === 'user' ? styles.userMessage : styles.botMessage}`}>
-              <div className={styles.messageContent}>
-                <pre>
-                  {message.parts.map((part, index) =>
-                    part.type === 'text' ? <span key={index}>{part.text}</span> : null
-                  )}
-                </pre>
+          <div className={styles.messagesInner}>
+            {messages.map((message) => (
+              <div key={message.id} className={`${styles.message} ${(message.role as string) === 'user' ? styles.userMessage : styles.botMessage}`}>
+                <div className={styles.messageContent}>
+                  <pre>
+                    {message.parts.map((part, index) =>
+                      part.type === 'text' ? <span key={index}>{part.text}</span> : null
+                    )}
+                  </pre>
+                </div>
               </div>
-            </div>
-          ))}
-          {isLoading && (
-            <div className={`${styles.message} ${styles.botMessage}`}>
-              <div className={`${styles.messageContent} ${styles.typingIndicator}`}>
-                <div className={styles.dot}></div>
-                <div className={styles.dot}></div>
-                <div className={styles.dot}></div>
+            ))}
+            {isLoading && (
+              <div className={`${styles.message} ${styles.botMessage}`}>
+                <div className={`${styles.messageContent} ${styles.typingIndicator}`}>
+                  <div className={styles.dot}></div>
+                  <div className={styles.dot}></div>
+                  <div className={styles.dot}></div>
+                </div>
               </div>
-            </div>
-          )}
-          <div ref={messagesEndRef} />
+            )}
+            <div ref={messagesEndRef} />
+          </div>
         </div>
         <form onSubmit={(e) => {
           e.preventDefault();
