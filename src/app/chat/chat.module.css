@@ -1,0 +1,146 @@
+.container {
+  min-height: 100vh;
+  padding: 2rem;
+  background-color: #f5f1eb;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.chatbox {
+  width: 100%;
+  max-width: 800px;
+  height: 80vh;
+  background-color: #fff;
+  border-radius: 15px;
+  box-shadow: 0 4px 20px rgba(139, 119, 95, 0.1);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #e6dfd5;
+}
+
+.messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 2rem;
+  background: linear-gradient(to bottom, #fcfaf7, #fff);
+}
+
+.message {
+  margin-bottom: 1.5rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.messageContent {
+  max-width: 80%;
+  padding: 1rem 1.5rem;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  box-shadow: 0 2px 8px rgba(139, 119, 95, 0.05);
+}
+
+.messageContent pre {
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  font-family: inherit;
+  margin: 0;
+}
+
+.userMessage {
+  align-items: flex-end;
+}
+
+.userMessage .messageContent {
+  background-color: #8b775f;
+  color: white;
+}
+
+.botMessage {
+  align-items: flex-start;
+}
+
+.botMessage .messageContent {
+  background-color: #f5f1eb;
+  color: #4a4a4a;
+  border: 1px solid #e6dfd5;
+}
+
+.inputForm {
+  display: flex;
+  padding: 1.5rem;
+  background-color: #fff;
+  border-top: 1px solid #e6dfd5;
+  gap: 1rem;
+}
+
+.input {
+  flex: 1;
+  padding: 0.875rem 1.25rem;
+  border: 1px solid #e6dfd5;
+  border-radius: 8px;
+  font-size: 1rem;
+  color: #4a4a4a;
+  background-color: #fcfaf7;
+  transition: all 0.2s ease;
+}
+
+.input:focus {
+  outline: none;
+  border-color: #8b775f;
+  background-color: #fff;
+  box-shadow: 0 0 0 2px rgba(139, 119, 95, 0.1);
+}
+
+.sendButton {
+  padding: 0.875rem 2rem;
+  background-color: #8b775f;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.sendButton:hover {
+  background-color: #766452;
+}
+
+.typingIndicator {
+  padding: 0.75rem !important;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 64px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  background-color: #8b775f;
+  border-radius: 50%;
+  opacity: 0.4;
+  animation: typing 1.4s infinite;
+}
+
+.dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes typing {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  50% {
+    transform: translateY(-4px);
+    opacity: 0.8;
+  }
+}
